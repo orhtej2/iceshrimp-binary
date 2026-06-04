@@ -167,6 +167,7 @@ jobs:
           docker rm $CONTAINER_ID
 
       - name: Package extracted files
+        if: steps.check_asset.outputs.exists == 'false'
         run: |
           cd extracted-${{ matrix.arch }}
           tar -czf ../iceshrimp-${{ matrix.arch }}-extracted.tar.gz iceshrimp
